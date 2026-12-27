@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Court &amp; Shuttle Cost Split Calculator — ClubCredits</title>
+  <meta name="description" content="Split weekly badminton, turf football, cricket, or pickleball court and gear costs fairly. Generate an instant WhatsApp message and optional UPI payment link — free by ClubCredits." />
+  <meta property="og:title" content="Free Court &amp; Shuttle Cost Split Calculator — ClubCredits" />
+  <meta property="og:description" content="Stop doing mental math after every match. Split fixed court rent + per-player costs and copy straight to WhatsApp." />
+  <meta property="og:url" content="https://clubcredits.sharcraft.com/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ClubCredits",
+    "applicationCategory": "SportsApplication",
+    "operatingSystem": "Android, iOS",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+    "url": "https://clubcredits.sharcraft.com/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.sharcraft.clubcredits",
+    "description": "Organize recurring sports & hobby groups, automate opt-out RSVPs & waitlists, and keep a transparent shared credit ledger."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #070B18;
+      --card: rgba(18, 26, 46, 0.92);
+      --border: rgba(255, 255, 255, 0.11);
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --green: #10B981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --gold: #FACC15;
+      --purple: #8B5CF6;
+      --pink: #EC4899;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(139,92,246,0.28), transparent 42%),
+        radial-gradient(circle at 85% 80%, rgba(236,72,153,0.22), transparent 44%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-weight: 800; font-size: 20px; }
+    .cta-top {
+      padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none;
+      background: linear-gradient(135deg, #6366F1, #EC4899); color: #fff;
+      box-shadow: 0 8px 24px rgba(147,51,234,0.35);
+    }
+    h1 { font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.1; }
+    .grad { background: linear-gradient(120deg, #FDE047, #FB7185 50%, #C084FC); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { margin-top: 10px; color: var(--muted); font-size: 16px; }
+    .card {
+      margin-top: 24px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 24px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .sports { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .sport-btn {
+      border: 1px solid var(--border); background: rgba(255,255,255,0.05); color: #CBD5E1;
+      padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .sport-btn.active {
+      background: linear-gradient(135deg, rgba(139,92,246,0.32), rgba(236,72,153,0.28));
+      border-color: rgba(192,132,252,0.7); color: #fff;
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+    input, select {
+      width: 100%; background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 14px; padding: 12px 14px; color: var(--text); font-size: 15px; font-weight: 600;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: #A855F7; box-shadow: 0 0 0 3px rgba(168,85,247,0.2); }
+    .result {
+      margin-top: 22px; background: linear-gradient(135deg, rgba(16,185,129,0.18), rgba(139,92,246,0.14));
+      border: 1.5px solid rgba(52,211,153,0.45); border-radius: 20px; padding: 20px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+    .per-num { font-size: clamp(34px, 6vw, 48px); font-weight: 900; color: var(--gold); line-height: 1; }
+    .breakdown { font-size: 13px; color: #D1FAE5; margin-top: 6px; }
+    .preview-box {
+      margin-top: 18px; background: rgba(2, 6, 23, 0.75); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 13px; color: #E2E8F0; line-height: 1.5;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn {
+      flex: 1; min-width: 170px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: none; cursor: pointer; padding: 13px 18px; border-radius: 14px; font-size: 14px; font-weight: 800;
+      text-decoration: none; transition: transform 0.12s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-wa { background: #22C55E; color: #052E16; }
+    .btn-copy { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid var(--border); }
+    .btn-upi { background: linear-gradient(135deg, #6366F1, #8B5CF6); color: #fff; }
+    .promo {
+      margin-top: 24px; padding: 22px; border-radius: 22px; text-align: center;
+      background: linear-gradient(135deg, rgba(99,102,241,0.22), rgba(236,72,153,0.18));
+      border: 1px solid rgba(192,132,252,0.45);
+    }
+    .promo h2 { font-size: 21px; font-weight: 900; }
+    .promo p { font-size: 14px; color: #CBD5E1; margin: 8px auto 16px; max-width: 500px; }
+    .store-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .store-link {
+      padding: 11px 22px; border-radius: 14px; font-size: 14px; font-weight: 800; text-decoration: none;
+      background: #fff; color: #0F172A;
+    }
+    .store-link.alt { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.24); }
+    footer { text-align: center; margin-top: 28px; color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://clubcredits.sharcraft.com/">
+        <svg width="36" height="36" viewBox="0 0 240 240">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#4F46E5"/><stop offset="52%" stop-color="#9333EA"/><stop offset="100%" stop-color="#EC4899"/></linearGradient>
+            <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FEF08A"/><stop offset="100%" stop-color="#D97706"/></linearGradient>
+          </defs>
+          <rect width="240" height="240" rx="58" fill="url(#g1)"/>
+          <path d="M 164 78 A 60 60 0 1 0 164 162" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+          <circle cx="164" cy="120" r="31" fill="url(#g2)" stroke="#FFFBEB" stroke-width="4.5"/>
+          <path d="M 172 111 A 12 12 0 1 0 172 129" fill="none" stroke="#78350F" stroke-width="5.5" stroke-linecap="round"/>
+        </svg>
+        ClubCredits
+      </a>
+      <a class="cta-top" href="https://play.google.com/store/apps/details?id=com.sharcraft.clubcredits" target="_blank" rel="noopener">Get the Free App</a>
+    </header>
+
+    <h1>Court &amp; Shuttle <span class="grad">Cost Split Calculator</span></h1>
+    <p class="lead">Split fixed court/turf fees + per-player gear costs in 5 seconds, copy straight to WhatsApp, and optionally attach a pre-filled UPI link.</p>
+
+    <div class="card">
+      <div class="sports" id="sports">
+        <button class="sport-btn active" data-title="Friday Badminton" data-fixed="800" data-gear="400" data-gear-label="Shuttlecocks">🏸 Badminton</button>
+        <button class="sport-btn" data-title="Weekend Box Cricket" data-fixed="2400" data-gear="300" data-gear-label="Balls / Drinks">🏏 Cricket</button>
+        <button class="sport-btn" data-title="Turf Football" data-fixed="2000" data-gear="200" data-gear-label="Water / Bibs">⚽ Football</button>
+        <button class="sport-btn" data-title="Pickleball Open Play" data-fixed="1000" data-gear="200" data-gear-label="Balls">🏓 Pickleball</button>
+        <button class="sport-btn" data-title="Group Meetup" data-fixed="0" data-gear="0" data-gear-label="Extra Cost">🎯 Custom</button>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label for="evName">Event Name</label>
+          <input id="evName" type="text" value="Friday Badminton" />
+        </div>
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="₹">₹ INR (India)</option>
+            <option value="kr ">DKK (Denmark)</option>
+            <option value="$">$ USD</option>
+            <option value="€">€ EUR</option>
+            <option value="£">£ GBP</option>
+          </select>
+        </div>
+        <div>
+          <label for="fixedCost">Fixed Cost (Court / Turf Rent)</label>
+          <input id="fixedCost" type="number" min="0" value="800" />
+        </div>
+        <div>
+          <label for="gearCost" id="gearLabel">Extra Cost (Shuttlecocks)</label>
+          <input id="gearCost" type="number" min="0" value="400" />
+        </div>
+        <div>
+          <label for="players">Number of Attendees</label>
+          <input id="players" type="number" min="1" value="8" />
+        </div>
+        <div>
+          <label for="roundTo">Round Each Share Up To</label>
+          <select id="roundTo">
+            <option value="1">Exact (no rounding)</option>
+            <option value="5">Nearest 5</option>
+            <option value="10" selected>Nearest 10</option>
+            <option value="25">Nearest 25</option>
+            <option value="50">Nearest 50</option>
+          </select>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="upiId">Optional: Organizer UPI ID (for 1-tap GPay / PhonePe link)</label>
+          <input id="upiId" type="text" placeholder="e.g. yourname@okaxis (stays in your browser only)" />
+        </div>
+      </div>
+
+      <div class="result">
+        <div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#6EE7B7;">Each Player Pays</div>
+          <div class="per-num" id="perPlayer">₹150</div>
+          <div class="breakdown" id="breakdown">Fixed: ₹100 + Extra: ₹50 · Total: ₹1,200 across 8 players</div>
+        </div>
+        <div style="text-align:right;font-size:13px;color:#CBD5E1;">
+          <div id="totalBox"><strong>Total: ₹1,200</strong></div>
+          <div style="color:#6EE7B7;font-weight:700;margin-top:4px;">✓ Fair split</div>
+        </div>
+      </div>
+
+      <div class="preview-box" id="waPreview"></div>
+
+      <div class="actions">
+        <button class="btn btn-wa" id="btnWa" type="button">💬 Send to WhatsApp</button>
+        <button class="btn btn-copy" id="btnCopy" type="button">📋 Copy Message</button>
+        <a class="btn btn-upi" id="btnUpi" href="#" style="display:none;">₹ Test UPI Link</a>
+      </div>
+    </div>
+
+    <div class="promo">
+      <h2>Tired of doing this every single week?</h2>
+      <p>Let <strong>ClubCredits</strong> handle recurring RSVPs, auto-waitlists, prepaid credit balances &amp; group chat—so only attendees pay and you stop chasing cash. Free, zero payment fees.</p>
+      <div class="store-links">
+        <a class="store-link" href="https://play.google.com/store/apps/details?id=com.sharcraft.clubcredits" target="_blank" rel="noopener">Get it on Google Play</a>
+        <a class="store-link alt" href="https://clubcredits.sharcraft.com/" target="_blank" rel="noopener">iOS &amp; More Info</a>
+      </div>
+    </div>
+
+    <footer>Built free for sports &amp; hobby organizers by SharCraft · Nothing you type leaves your browser.</footer>
+  </div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    let activeGearLabel = 'Shuttlecocks';
+
+    function fmt(cur, val) {
+      const n = Number.isInteger(val) ? val.toLocaleString('en-US') : val.toFixed(2);
+      return cur === 'kr ' ? `${n} kr` : `${cur}${n}`;
+    }
+
+    function compute() {
+      const name = $('evName').value.trim() || 'Our Session';
+      const cur = $('currency').value;
+      const fixed = Math.max(0, parseFloat($('fixedCost').value) || 0);
+      const gear = Math.max(0, parseFloat($('gearCost').value) || 0);
+      const n = Math.max(1, parseInt($('players').value, 10) || 1);
+      const roundTo = parseInt($('roundTo').value, 10) || 1;
+      const upi = $('upiId').value.trim();
+
+      const total = fixed + gear;
+      const rawPer = total / n;
+      const per = roundTo > 1 ? Math.ceil(rawPer / roundTo) * roundTo : Math.round(rawPer * 100) / 100;
+      const fEach = Math.round((fixed / n) * 100) / 100;
+      const gEach = Math.round((gear / n) * 100) / 100;
+
+      $('perPlayer').textContent = fmt(cur, per);
+      $('breakdown').textContent = `Fixed: ${fmt(cur, fEach)} + ${activeGearLabel}: ${fmt(cur, gEach)} · ${n} attendees`;
+      $('totalBox').innerHTML = `<strong>Total: ${fmt(cur, total)}</strong>`;
+
+      let msg = `🏸 *${name} — Cost Split*\n` +
+        `• Court / Fixed: ${fmt(cur, fixed)}\n` +
+        (gear > 0 ? `• ${activeGearLabel}: ${fmt(cur, gear)}\n` : '') +
+        `• Total: ${fmt(cur, total)} (${n} players)\n\n` +
+        `👉 *Each player pays: ${fmt(cur, per)}*\n`;
+
+      if (upi && cur === '₹') {
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(name)}&am=${per}&cu=INR&tn=${encodeURIComponent(name)}`;
+        msg += `\nPay via UPI ID: ${upi}\n`;
+        $('btnUpi').href = upiUrl;
+        $('btnUpi').style.display = 'inline-flex';
+      } else {
+        $('btnUpi').style.display = 'none';
+      }
+
+      msg += `\n_Track recurring RSVPs & prepaid club credits free: https://clubcredits.sharcraft.com_`;
+      $('waPreview').textContent = msg;
+      return msg;
+    }
+
+    document.querySelectorAll('.sport-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sport-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        $('evName').value = btn.dataset.title;
+        $('fixedCost').value = btn.dataset.fixed;
+        $('gearCost').value = btn.dataset.gear;
+        activeGearLabel = btn.dataset.gearLabel;
+        $('gearLabel').textContent = `Extra Cost (${activeGearLabel})`;
+        compute();
+      });
+    });
+
+    ['evName', 'currency', 'fixedCost', 'gearCost', 'players', 'roundTo', 'upiId'].forEach(id => {
+      $(id).addEventListener('input', compute);
+      $(id).addEventListener('change', compute);
+    });
+
+    $('btnWa').addEventListener('click', () => {
+      const msg = compute();
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    $('btnCopy').addEventListener('click', async () => {
+      const msg = compute();
+      try {
+        await navigator.clipboard.writeText(msg);
+        $('btnCopy').textContent = '✓ Copied!';
+        setTimeout(() => $('btnCopy').textContent = '📋 Copy Message', 1800);
+      } catch {
+        $('btnCopy').textContent = 'Select & Copy Above';
+      }
+    });
+
+    compute();
+  </script>
+</body>
+</html>
